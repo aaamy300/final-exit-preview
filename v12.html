@@ -963,19 +963,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
                 <option>متابعة الإجراءات والاستفسارات</option>
             </select>
           </label>
-          <div class="form-row">
-            <label><span>طريقة التواصل المفضلة *</span>
-              <select name="contact_method" id="contact-method" required>
-                <option value="" selected>اختر طريقة التواصل</option>
-                <option>رسائل صفحة فيسبوك (ماسنجر)</option>
-                <option>تيليجرام</option>
-                <option>مكالمة هاتفية</option>
-              </select>
-            </label>
-            <label id="contact-account-wrap"><span id="contact-account-label">اسم أو رابط حسابك للتواصل</span>
-              <input type="text" name="contact_account" id="contact-account" placeholder="مثال: رابط حساب فيسبوك أو اسم مستخدم تيليجرام">
-            </label>
-          </div>
           <label><span>وصف مختصر للحالة *</span>
             <textarea name="description" required></textarea>
           </label>
@@ -983,7 +970,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
           
           <input name="website" style="display:none" tabindex="-1" autocomplete="off">
           
-          <button class="btn btn-gold" type="submit" style="width:100%">إرسال الطلب</button>
+          <button class="btn btn-gold" type="submit" style="width:100%">إرسال الطلب عبر ماسنجر</button>
           <p id="form-status" class="form-status" role="status"></p>
         </form>
       </div>
@@ -1209,9 +1196,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (name.length < 2) { fieldFail(cform["name"],"من فضلك اكتب الاسم الكامل."); return; }
     if (!/^\+?\d{9,15}$/.test(phone)) { fieldFail(cform["phone"],"من فضلك اكتب رقم هاتف صحيح (9 أرقام على الأقل)."); return; }
     if (desc.length < 10) { fieldFail(cform["description"],"من فضلك اكتب وصفًا مختصرًا لحالتك (10 أحرف على الأقل)."); return; }
-    var contactMethod = cform["contact_method"].value;
-    var contactAccount = cform["contact_account"].value.trim();
-    if (!contactMethod) { fieldFail(cform["contact_method"],"من فضلك اختر طريقة التواصل المفضلة."); return; }
     if (contactMethod !== "مكالمة هاتفية" && contactAccount.length < 2) { fieldFail(cform["contact_account"],"من فضلك اكتب اسم أو رابط حسابك حتى نتمكن من التواصل معك."); return; }
     if (!RELAY_URL) { fail("النموذج غير مفعّل بعد."); return; }
     status.textContent = "جارٍ إرسال طلبك...";
@@ -1221,10 +1205,11 @@ document.addEventListener("DOMContentLoaded", function () {
       var fd = new FormData(cform);
       var refCode = "FE-" + Date.now().toString(36).toUpperCase().slice(-6);
       fd.set("description", desc + "\n\nرقم مرجعي من الموقع: " + refCode);
-      fd.set("phone", phone + " | التواصل: " + contactMethod + (contactAccount ? " | الحساب: " + contactAccount : ""));
       await fetch(RELAY_URL, { method: "POST", body: fd, mode: "no-cors", signal: controller.signal });
       clearTimeout(timer);
-      status.textContent = "تم إرسال طلبك. رقمك المرجعي: " + refCode + ". سنراجع حالتك ونتواصل معك عبر " + contactMethod + " لتأكيد الخدمة والتكلفة قبل أي تنفيذ أو دفع." + (contactMethod.indexOf("ماسنجر") > -1 ? " يمكنك أيضًا مراسلة الصفحة الآن وإرسال رقمك المرجعي." : "");
+      var summary = "طلب جديد من موقع مُنجِز\nرقم مرجعي: " + refCode + "\nالاسم: " + name + "\nالجنسية: " + cform["nationality"].value + "\nمدينة الإقامة: " + cform["region"].value + "\nالهاتف: " + phone + "\nالخدمة: " + cform["service"].value + "\nوصف الحالة: " + desc;
+      try { await navigator.clipboard.writeText(summary); } catch (e) {}
+      status.innerHTML = "تم تجهيز طلبك ونسخه. رقمك المرجعي: " + refCode + ". اضغط الزر التالي لفتح ماسنجر، ثم الصق الرسالة واضغط إرسال حتى يصل طلبك إلى الصفحة.<br><a class=\"btn btn-gold\" style=\"display:inline-block;margin-top:12px\" target=\"_blank\" rel=\"noopener\" href=\"https://m.me/61597157272596?ref=" + refCode + "\">افتح ماسنجر وأرسل الطلب</a>";
       cform.reset();
     } catch (err) {
       clearTimeout(timer);
@@ -1265,8 +1250,5 @@ document.addEventListener("keydown", function (e) {
 </script>
 <script>document.querySelectorAll('.path-card').forEach(function(b){b.addEventListener('click',function(){var sel=document.getElementById('client-service');if(sel){sel.value=b.dataset.service;sel.dispatchEvent(new Event('change',{bubbles:true}));}document.getElementById('request').scrollIntoView({behavior:'smooth'});});});</script>
 
-<script>
-(function(){var m=document.getElementById('contact-method'),l=document.getElementById('contact-account-label'),a=document.getElementById('contact-account');if(!m)return;function upd(){if(m.value==='تيليجرام'){l.textContent='اسم مستخدم تيليجرام *';a.placeholder='مثال: @username';a.required=true;}else if(m.value.indexOf('ماسنجر')>-1){l.textContent='اسم أو رابط حساب فيسبوك *';a.placeholder='مثال: رابط حسابك على فيسبوك';a.required=true;}else{l.textContent='اسم أو رابط حسابك للتواصل';a.placeholder='اختياري عند اختيار مكالمة هاتفية';a.required=false;}}m.addEventListener('change',upd);upd();})();
-</script>
 </body>
 </html>
