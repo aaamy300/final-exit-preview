@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُنجِز للخروج النهائي والخدمات العامة</title>
+<meta name="description" content="نساعد المقيمين في السعودية على تقديم طلب الخروج النهائي ومتابعة حالته وتجهيز المتطلبات، بحسب نوع المعاملة وحالة كل طلب.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="مُنجِز للخروج النهائي والخدمات العامة">
+<meta property="og:description" content="نساعد المقيمين في السعودية على تقديم طلب الخروج النهائي ومتابعة حالته وتجهيز المتطلبات.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://aaamy300.github.io/final-exit-preview/og-b.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8EF; --cream-2:#FDEFE0; --card:#FFFFFF; --ink:#3A2A20; --muted:#7C6656;
+  --terra:#C25B3F; --terra-dark:#A2462E; --sage:#7E9070; --line:#F0E0CE;
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --shadow:0 10px 26px rgba(160,102,66,.10); --shadow-lg:0 18px 44px rgba(160,102,66,.16);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Rubik,Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.9;overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Rubik,sans-serif;font-weight:700;line-height:1.35;margin:0}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;padding:10px 14px;background:linear-gradient(var(--cream),rgba(255,248,239,.86))}
+.hd-in{flex-wrap:wrap;max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;padding:8px 8px 6px 16px;
+  box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto}
+.mark{width:34px;height:34px;border-radius:12px;background:var(--terra);color:#fff;display:grid;place-items:center;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-size:19px;font-weight:800}
+.brand b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:19px;line-height:1}
+.brand span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:14px;width:100%;order:3;overflow-x:auto;padding:7px 6px 0;margin-top:4px;
+  border-top:1px solid var(--line);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;font-size:12.5px;color:#6B5342;white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}
+.hd-cta{display:inline-flex;align-items:center;gap:6px;background:var(--terra);color:#fff;border-radius:999px;
+  padding:9px 16px;font-size:13px;text-decoration:none;font-weight:500;white-space:nowrap}
+.hd-cta:hover{background:var(--terra-dark)}
+
+/* hero */
+.hero{position:relative;padding:26px 0 34px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(6px);z-index:0;pointer-events:none}
+.hero::before{width:300px;height:300px;background:radial-gradient(circle,#FBE0CB 0%,rgba(251,224,203,0) 70%);top:-60px;left:-70px}
+.hero::after{width:260px;height:260px;background:radial-gradient(circle,#E4EBDD 0%,rgba(228,235,221,0) 70%);bottom:-80px;right:-70px}
+.hero .wrap{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-size:11.5px;color:var(--muted);margin:0 0 16px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.hero h1{font-size:clamp(2rem,8.6vw,3.5rem);letter-spacing:-.01em;margin:0 0 12px}
+.hero h1 u{text-decoration:none;color:var(--terra);position:relative}
+.lead{font-size:clamp(.98rem,3.9vw,1.08rem);color:#5C4738;margin:0 0 22px;max-width:46ch;font-weight:300}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;
+  border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid transparent;transition:.16s}
+.btn-fill{background:var(--terra);color:#fff;box-shadow:0 8px 20px rgba(194,91,63,.28)}
+.btn-fill:hover{background:var(--terra-dark);transform:translateY(-1px)}
+.btn-soft{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.btn-soft:hover{border-color:var(--terra);color:var(--terra)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:#5C4738}
+
+/* section */
+.sec{padding:34px 0}
+.sec-head{text-align:center;margin:0 0 20px}
+.sec-head .kick{display:inline-block;font-size:11.5px;color:var(--terra);background:var(--cream-2);
+  border-radius:999px;padding:5px 13px;margin:0 0 10px}
+.sec-head h2{font-size:clamp(1.5rem,5.6vw,2.1rem)}
+.sec-head p{color:var(--muted);font-size:14px;margin:6px 0 0;font-weight:300}
+
+/* services */
+.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:1.1rem;margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:13.5px;font-weight:300}
+.ico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;margin:0 0 12px}
+.ico.a{background:#FBE7DD;color:var(--terra)}
+.ico.b{background:#E9EFE3;color:#5C7550}
+.ico.c{background:#FDF0D8;color:#9A7420}
+.ico.d{background:#E6EEF4;color:#3D6480}
+.card .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--terra);
+  text-decoration:none;font-weight:500}
+.card .go:hover{gap:10px}
+.tag{display:inline-block;background:var(--sage);color:#fff;font-size:10.5px;border-radius:999px;padding:3px 10px;margin:0 0 10px}
+
+/* pricing */
+.note{background:#fff;border:1px dashed #E3CDB4;border-radius:var(--r-md);padding:12px 15px;font-size:12.5px;
+  color:#6B5342;margin:0 0 16px;text-align:center}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px}
+.price-card h3{font-size:1.05rem}
+.price-card p{margin:0;color:var(--muted);font-size:13px;font-weight:300}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.amt{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.5rem;color:var(--terra);line-height:1;white-space:nowrap}
+.amt small{font-family:Rubik,sans-serif;font-size:11px;color:var(--muted);font-weight:400}
+.mini{background:var(--cream-2);color:var(--terra-dark);border-radius:999px;padding:8px 14px;font-size:12.5px;
+  text-decoration:none;font-weight:500;white-space:nowrap}
+.mini:hover{background:var(--terra);color:#fff}
+
+/* paths */
+.path{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r-md);padding:15px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);transition:.16s}
+.path:hover{border-color:var(--terra);transform:translateY(-2px)}
+.path .n{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--cream-2);color:var(--terra-dark);
+  display:grid;place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:15px}
+.path h3{font-size:1rem;margin:0 0 2px}
+.path p{margin:0;font-size:12.5px;color:var(--muted);font-weight:300}
+
+/* why */
+.why-item{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.tick{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#E9EFE3;color:#5C7550;display:grid;place-items:center;font-size:13px}
+.why-item h3{font-size:.98rem;margin:0 0 2px;font-family:Rubik,sans-serif;font-weight:500}
+.why-item p{margin:0;font-size:12.5px;color:var(--muted);font-weight:300}
+
+/* steps */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 0;display:grid;grid-template-columns:44px 1fr;gap:13px}
+.steps li:not(:last-child)::before{content:"";position:absolute;top:44px;right:21px;bottom:4px;width:2px;background:var(--line)}
+.steps .n{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--cream-2);display:grid;
+  place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--terra);font-size:17px;z-index:1}
+.steps h3{font-size:1.02rem;margin:6px 0 2px}
+.steps p{margin:0;font-size:13px;color:var(--muted);font-weight:300}
+
+/* delayed */
+.warm{background:linear-gradient(160deg,#FDEFE0,#FBE3D2);border:1px solid #F3D6BE;border-radius:var(--r-lg);
+  padding:24px 20px;box-shadow:var(--shadow)}
+.warm h2{font-size:clamp(1.35rem,5.2vw,1.85rem);margin:0 0 8px}
+.warm p{margin:0 0 14px;color:#5C4738;font-size:14px;font-weight:300}
+.warm ul{list-style:none;margin:0 0 18px;padding:0}
+.warm li{display:flex;gap:9px;font-size:13.5px;padding:5px 0;color:#4B3A2D}
+.warm li span{color:var(--terra)}
+
+/* form */
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-lg)}
+.fld{display:flex;flex-direction:column;gap:5px;margin:0 0 13px}
+.fld>span{font-size:12.5px;color:#6B5342;font-weight:500}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--cream);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;width:100%}
+.fld textarea{min-height:100px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--terra);background:#fff}
+.fld [aria-invalid="true"]{border-color:#C0392B}
+.hp{display:none}
+.f-status{font-size:13px;margin:10px 0 0}
+.f-status.error{color:#C0392B}
+.f-done{display:block;background:#EAF2E5;border:1px solid #CFE0C6;border-radius:var(--r-sm);padding:13px;color:#3E5535;font-size:13.5px}
+.f-done a{color:var(--terra-dark);font-weight:500}
+.alt{margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 10px;box-shadow:var(--shadow)}
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;
+  font-size:14.5px;font-weight:500}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:"Baloo Bhaijaan 2",sans-serif;font-size:19px;color:var(--terra);
+  background:var(--cream-2);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 26px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted);font-size:13.5px;font-weight:300}
+
+/* footer */
+.ft{background:#3B2A22;color:#F6E9DC;margin-top:26px;padding:30px 0 24px;border-radius:26px 26px 0 0}
+.ft .brand b{color:#fff}
+.ft .brand span{color:#C9B4A4}
+.ft .mark{background:var(--terra)}
+.ft p{font-size:12.5px;color:#C9B4A4;margin:10px 0 0;font-weight:300;max-width:40ch}
+.ft h4{font-size:12px;color:#E9C9B2;margin:18px 0 8px;font-family:Rubik,sans-serif;font-weight:500}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.ft a{font-size:13px;color:#EADACD;text-decoration:none}
+.ft a:hover{color:#fff;text-decoration:underline}
+.ft-btm{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#B7A092;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.open{display:flex}
+.modal .bd{position:absolute;inset:0;background:rgba(58,42,32,.5)}
+.modal .sheet{position:relative;background:var(--cream);width:100%;max-width:560px;max-height:86vh;overflow:auto;
+  border-radius:24px 24px 0 0;padding:24px 20px 28px}
+.modal h3{font-size:1.3rem;margin:0 0 10px}
+.modal li{font-size:13.5px;color:#5C4738;font-weight:300;margin:0 0 8px}
+.modal ul{padding-inline-start:18px;margin:0}
+.modal .x{position:absolute;top:12px;left:14px;background:#fff;border:1px solid var(--line);width:32px;height:32px;
+  border-radius:50%;font-size:15px;cursor:pointer;color:var(--muted)}
+
+@media(min-width:700px){
+  .hd-in{border-radius:999px;padding:8px 8px 8px 16px}
+  .nav{display:flex;gap:18px;width:auto;order:0;margin:0;padding:0;border-top:0;overflow:visible}
+  .nav a{text-decoration:none;font-size:13px;color:#6B5342;padding:6px 0;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--terra);border-color:var(--terra)}
+  .hero{padding:44px 0 46px}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .sec{padding:48px 0}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .steps li{padding-bottom:26px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .form-grid .full{grid-column:1/-1}
+  form{padding:26px}
+  .modal{align-items:center;padding:18px}
+  .modal .sheet{border-radius:24px}
+  .ft{padding:40px 0 26px}
+  .ft-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+  .ft h4{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="#top"><span class="mark">م</span><span><b>مُنجِز</b><span>للخروج النهائي والخدمات العامة</span></span></a>
+    <nav class="nav" aria-label="روابط الصفحة">
+      <a href="#services">خدماتنا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#steps">خطوات الطلب</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <a class="hd-cta" href="https://m.me/61597157272596" target="_blank" rel="noopener">راسلنا</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="pill"><span class="dot"></span>خدمة مستقلة للمقيمين في السعودية</p>
+    <h1>طلب الخروج النهائي<br><u>أسهل مع مُنجِز</u></h1>
+    <p class="lead">نساعد المقيمين في السعودية على تقديم طلب الخروج النهائي ومتابعة حالته وتجهيز المتطلبات، بحسب نوع المعاملة وحالة كل طلب.</p>
+    <div class="cta-row">
+      <a class="btn btn-fill" href="#request">ابدأ طلبك الآن</a>
+      <a class="btn btn-soft" href="https://m.me/61597157272596" target="_blank" rel="noopener">راسلنا عبر رسائل الصفحة</a>
+    </div>
+    <ul class="chips">
+      <li>لجميع الجنسيات</li>
+      <li>خدمة مستقلة غير حكومية</li>
+      <li>متابعة لحالة الطلب والمستجدات</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">خدماتنا</span>
+      <h2>مجموعة متكاملة من الخدمات</h2>
+      <p>اختر الخدمة الأقرب لحالتك، أو راسلنا ونحددها معك.</p>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <span class="tag">الأكثر طلبًا</span>
+        <span class="ico a"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg></span>
+        <h3>تقديم طلب خروج نهائي جديد</h3>
+        <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب.</p>
+        <a class="go" href="#request" data-service="تقديم طلب خروج نهائي جديد">اطلب الخدمة ←</a>
+      </article>
+      <article class="card">
+        <span class="ico b"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-2V6h2v7zm0 5h-2v-2h2v2z"/></svg></span>
+        <h3>متابعة طلبات الخروج النهائي المتأخرة</h3>
+        <p>فحص الطلب المرفوع والتأكد من اكتمال الأوراق والمتابعة حتى الموافقة.</p>
+        <a class="go" href="#request" data-service="متابعة طلب خروج نهائي متأخر">اطلب الخدمة ←</a>
+      </article>
+      <article class="card">
+        <span class="ico c"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm1 11.4 4 2.3-1 1.7-5-2.9V6h2v6.4z"/></svg></span>
+        <h3>المساعدة في متابعة الرقم الصادر</h3>
+        <p>متابعة الرقم الصادر وحالة الطلب.</p>
+        <a class="go" href="#request" data-service="المساعدة في متابعة الرقم الصادر">اطلب الخدمة ←</a>
+      </article>
+      <article class="card">
+        <span class="ico d"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></svg></span>
+        <h3>تسليم الأوراق للوافدين</h3>
+        <p>تسليم أوراق الطلب إلى إدارة الوافدين التابع لها الشخص.</p>
+        <a class="go" href="#request" data-service="تسليم الأوراق للوافدين">اطلب الخدمة ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">أسعار واضحة</span>
+      <h2>أسعار الخدمات</h2>
+    </div>
+    <p class="note">الدفع بعد مراسلة الصفحة وتحديد نوع وسعر الخدمة المناسبة لحالتك.</p>
+    <div class="grid two">
+      <article class="price-card">
+        <h3>تقديم طلب خروج نهائي جديد بدون متابعة</h3>
+        <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب.</p>
+        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener">ادفع الآن</a></div>
+      </article>
+      <article class="price-card">
+        <h3>تقديم طلب خروج نهائي جديد مع المتابعة</h3>
+        <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب والمتابعة حتى استلام الرقم الصادر.</p>
+        <div class="price-row"><span class="amt">270 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request-followup" target="_blank" rel="noopener">ادفع الآن</a></div>
+      </article>
+      <article class="price-card">
+        <h3>فحص طلب مرفوع ومتابعته حتى الموافقة</h3>
+        <p>التأكد من اكتمال الأوراق والمتابعة حتى الموافقة على الطلب.</p>
+        <div class="price-row"><span class="amt">100 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=delayed-request" target="_blank" rel="noopener">ادفع الآن</a></div>
+      </article>
+      <article class="price-card">
+        <h3>متابعة الرقم الصادر</h3>
+        <p>متابعة الرقم الصادر وحالة الطلب.</p>
+        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=issued-number" target="_blank" rel="noopener">ادفع الآن</a></div>
+      </article>
+      <article class="price-card">
+        <h3>تسليم الأوراق للوافدين</h3>
+        <p>حسب إدارة الوافدين التابع لها الشخص.</p>
+        <div class="price-row"><span class="amt">100 / 150 / 200 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=wafideen-delivery" target="_blank" rel="noopener">ادفع الآن</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="path">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">ابدأ من حالتك</span>
+      <h2>اختر مسار طلبك</h2>
+      <p>اختر الأقرب لحالتك، وسنعبئ نوع الخدمة في النموذج تلقائيًا.</p>
+    </div>
+    <div class="grid two">
+      <button type="button" class="path" data-service="تقديم طلب خروج نهائي جديد"><span class="n">١</span><span><h3>لم أقدم طلبًا بعد</h3><p>أريد بدء طلب خروج نهائي جديد ومراجعة حالتي أولًا.</p></span></button>
+      <button type="button" class="path" data-service="متابعة طلب خروج نهائي متأخر"><span class="n">٢</span><span><h3>قدمت والطلب متأخر</h3><p>قدمت من قبل ولم يصلني تحديث واضح حتى الآن.</p></span></button>
+      <button type="button" class="path" data-service="المساعدة في متابعة الرقم الصادر"><span class="n">٣</span><span><h3>أنتظر الرقم الصادر</h3><p>أحتاج مساعدة في متابعة الرقم الصادر وحالة الطلب.</p></span></button>
+      <button type="button" class="path" data-service="متابعة الإجراءات والاستفسارات"><span class="n">٤</span><span><h3>لست متأكدًا من حالتي</h3><p>أشرح حالتي باختصار ونحدد الخدمة المناسبة قبل أي دفع.</p></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">ثقتك أولًا</span>
+      <h2>لماذا تختار خدماتنا؟</h2>
+      <p>لأننا نلتزم بتقديم خدمة احترافية في متابعة معاملاتك.</p>
+    </div>
+    <div class="grid two">
+      <div class="why-item"><span class="tick">✓</span><div><h3>متابعة مستمرة للمعاملة</h3><p>نتابع حالة معاملتك ونبلغك بالمستجدات التي تصلنا.</p></div></div>
+      <div class="why-item"><span class="tick">✓</span><div><h3>سهولة التواصل وتقديم الطلب</h3><p>قدّم طلبك من النموذج أو راسل الصفحة، وسنتواصل معك بعد مراجعة حالتك.</p></div></div>
+      <div class="why-item"><span class="tick">✓</span><div><h3>توضيح المتطلبات والإجراءات</h3><p>نوضح لك المتطلبات والإجراءات قبل كل خطوة.</p></div></div>
+      <div class="why-item"><span class="tick">✓</span><div><h3>الاهتمام بسرية بيانات العملاء</h3><p>نستخدم بياناتك لمعالجة طلبك والتواصل معك، ولا نطلب وثائق حساسة في النموذج الأول.</p></div></div>
+      <div class="why-item"><span class="tick">✓</span><div><h3>وضوح قبل البدء</h3><p>نوضح لك الخدمة المناسبة والتكلفة وطريقة الدفع قبل بدء التنفيذ.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">خطوات تقديم الطلب</span>
+      <h2>أربع خطوات واضحة</h2>
+      <p>من إرسال الطلب حتى معرفة حالة المعاملة.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">١</span><div><h3>تعبئة نموذج الطلب</h3><p>املأ نموذج الطلب بالبيانات المطلوبة.</p></div></li>
+      <li><span class="n">٢</span><div><h3>تأكيد التفاصيل والتكلفة</h3><p>نتواصل معك لتأكيد حالتك والخدمة والتكلفة وطريقة الدفع قبل البدء.</p></div></li>
+      <li><span class="n">٣</span><div><h3>طلب المستندات عند الحاجة</h3><p>إذا احتاجت حالتك مستندات، سنوضح المطلوب تحديدًا وطريقة إرساله الآمنة.</p></div></li>
+      <li><span class="n">٤</span><div><h3>متابعة الحالة وإبلاغك بالمستجدات</h3><p>نتابع حالة معاملتك ونبلغك بما يصلنا من مستجدات.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="delayed">
+  <div class="wrap">
+    <div class="warm">
+      <h2>هل لديك طلب خروج نهائي متأخر؟</h2>
+      <p>إذا تأخر طلبك أو لم يصلك رقم الصادر، أرسل تفاصيل حالتك وسنراجع إمكانية متابعته معك.</p>
+      <ul>
+        <li><span>✓</span>نتابع طلبك المتأخر ونستفسر عن حالته.</li>
+        <li><span>✓</span>نساعدك في متابعة الرقم الصادر عند توفره.</li>
+        <li><span>✓</span>نبلغك بالمستجدات التي تصلنا عن حالة طلبك.</li>
+      </ul>
+      <a class="btn btn-fill" href="#request" data-service="متابعة طلب خروج نهائي متأخر">اطلب المساعدة الآن</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="request">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">نموذج تقديم الطلب</span>
+      <h2>املأ بياناتك الأساسية</h2>
+      <p>سنراجع حالتك ونتواصل معك لتأكيد الخدمة والتكلفة قبل أي تنفيذ أو دفع.</p>
+    </div>
+    <form id="client-form" enctype="multipart/form-data" novalidate>
+      <div class="form-grid">
+        <label class="fld"><span>الاسم الكامل *</span><input type="text" name="name" required autocomplete="name"></label>
+        <label class="fld"><span>الجنسية *</span>
+          <select name="nationality" required>
+            <option value="" selected>اختر جنسيتك</option>
+            <option>مصري</option><option>يمني</option><option>سوداني</option><option>باكستاني</option>
+            <option>هندي</option><option>بنغلاديشي</option><option>فلبيني</option><option>أخرى</option>
+          </select>
+        </label>
+        <label class="fld"><span>مدينة الإقامة *</span><input type="text" name="region" placeholder="مثال: الرياض" required></label>
+        <label class="fld"><span>رقم هاتف للتواصل *</span><input type="tel" name="phone" dir="ltr" required autocomplete="tel"></label>
+        <label class="fld full"><span>نوع الخدمة المطلوبة *</span>
+          <select name="service" id="client-service" required>
+            <option value="" selected>اختر الخدمة</option>
+            <option>تقديم طلب خروج نهائي جديد</option>
+            <option>متابعة طلب خروج نهائي متأخر</option>
+            <option>المساعدة في متابعة الرقم الصادر</option>
+            <option>تجهيز ومراجعة المستندات المطلوبة</option>
+            <option>تسليم الأوراق للوافدين</option>
+            <option>متابعة الإجراءات والاستفسارات</option>
+          </select>
+        </label>
+        <label class="fld full"><span>وصف مختصر للحالة *</span><textarea name="description" required></textarea></label>
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-fill" type="submit" style="width:100%">إرسال الطلب عبر ماسنجر</button>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">الحقول المميزة بنجمة (*) مطلوبة.</p>
+      <p id="form-status" class="f-status" role="status"></p>
+    </form>
+    <p class="alt">تفضل المراسلة المباشرة؟ اذكر جنسيتك ومدينة إقامتك ووصفًا مختصرًا لحالتك،
+      <a href="https://m.me/61597157272596" target="_blank" rel="noopener" style="color:var(--terra);font-weight:500">وراسلنا عبر رسائل الصفحة</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">الأسئلة الشائعة</span>
+      <h2>إجابات مختصرة</h2>
+      <p>عن أكثر ما يسأل عنه المقيمون قبل طلب الخدمة.</p>
+    </div>
+    <details><summary>ما المستندات المطلوبة؟</summary><p>تختلف بحسب حالتك ونوع المعاملة. بعد مراجعة طلبك سنوضح المطلوب تحديدًا، ولن نطلب صور وثائق في النموذج الأول.</p></details>
+    <details><summary>كيف يمكن تقديم الطلب؟</summary><p>املأ نموذج تقديم الطلب في هذه الصفحة، أو راسلنا عبر رسائل الصفحة، واذكر جنسيتك وحالتك.</p></details>
+    <details><summary>كيف تتم متابعة الطلب؟</summary><p>نتابع حالة طلبك ونبلغك بالمستجدات التي تصلنا. لا نضمن موعدًا أو نتيجة، فالقرار والمواعيد لدى الجهات المختصة.</p></details>
+    <details><summary>كم تكلفة الخدمة وكيف يتم الدفع؟</summary><p>الأسعار موضحة في بند «أسعار الخدمات» بالريال السعودي، ويتم تأكيد الخدمة المناسبة لحالتك قبل الدفع والتنفيذ.</p></details>
+    <details><summary>ماذا يحدث بعد إرسال النموذج؟</summary><p>نراجع البيانات الأساسية ونتواصل معك لتأكيد حالتك والخدمة المناسبة والتكلفة. إذا احتاجت حالتك مستندات، سنوضح المطلوب وطريقة إرساله بعد هذا التواصل.</p></details>
+    <details><summary>كم تستغرق الإجراءات؟</summary><p>تختلف المدة من حالة إلى أخرى بحسب نوع المعاملة ومتطلباتها، ولا يمكن تحديد مدة ثابتة.</p></details>
+    <details><summary>هل يمكن متابعة طلب تم تقديمه سابقًا؟</summary><p>نعم، يمكننا متابعة طلب سبق تقديمه؛ أرسل طلبك واذكر تفاصيله وسنراجع حالته.</p></details>
+    <details><summary>هل يلزم زيارة السفارة؟</summary><p>يعتمد ذلك على حالتك ومدينتك ومتطلبات المعاملة. سنوضح لك بعد مراجعة حالتك ما إذا كان يلزم أي حضور، قبل بدء التنفيذ.</p></details>
+    <details><summary>هل تشمل الخدمة جميع الجنسيات؟</summary><p>نستقبل طلبات المقيمين في السعودية من مختلف الجنسيات، وتُحدد إمكانية الخدمة ومتطلباتها بحسب كل حالة.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-cols">
+      <div>
+        <a class="brand" href="#top"><span class="mark">م</span><span><b>مُنجِز</b><span>للخروج النهائي والخدمات العامة</span></span></a>
+        <p>خدمة مساعدة ومتابعة مستقلة للمقيمين في السعودية، وليست جهة حكومية ولا تمثل أي جهة رسمية.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#top">الرئيسية</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="https://m.me/61597157272596" target="_blank" rel="noopener">رسائل الصفحة</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597157272596" target="_blank" rel="noopener">فيسبوك</a></li>
+          <li><a href="#" data-modal="modal-privacy">سياسة الخصوصية</a></li>
+          <li><a href="#" data-modal="modal-terms">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <span>جميع الحقوق محفوظة © 2026 - مُنجِز للخروج النهائي والخدمات العامة</span>
+      <span>للتواصل والاستفسار: عبر رسائل الصفحة أو من نموذج الطلب.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="bd" data-close></div>
+  <div class="sheet">
+    <button class="x" data-close aria-label="إغلاق">✕</button>
+    <h3 id="privacy-title">سياسة الخصوصية</h3>
+    <ul>
+      <li>نجمع من النموذج فقط: الاسم الكامل، الجنسية، مدينة الإقامة، رقم هاتف للتواصل، نوع الخدمة المطلوبة، ووصفًا مختصرًا للحالة.</li>
+      <li>تُستخدم بياناتك لمعالجة طلبك والتواصل معك بشأنه، وقد تُستخدم البيانات اللازمة فقط عند تنفيذ المعاملة التي اتفقت عليها.</li>
+      <li>تُحفظ البيانات اللازمة لمعالجة الطلب والتواصل بشأنه، ويمكنك طلب حذفها عبر رسائل الصفحة.</li>
+      <li>يمكنك طلب حذف بياناتك في أي وقت عبر رسائل الصفحة.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+  <div class="bd" data-close></div>
+  <div class="sheet">
+    <button class="x" data-close aria-label="إغلاق">✕</button>
+    <h3 id="terms-title">شروط الاستخدام</h3>
+    <ul>
+      <li>هذه الخدمة خدمة مساعدة ومتابعة مستقلة، وليست جهة حكومية، ولا تمثل وزارة الداخلية أو وزارة الموارد البشرية والتنمية الاجتماعية، ولا تدّعي أي اعتماد حكومي.</li>
+      <li>إمكانية إتمام الإجراءات دون مراجعة السفارة أو الجهات المختصة تعتمد على نوع المعاملة ومتطلباتها.</li>
+      <li>تُحدد تفاصيل الخدمة والتكلفة وطريقة الدفع بعد مراجعة حالتك وقبل بدء التنفيذ، ولا يُطلب دفع قبل الاتفاق على هذه التفاصيل.</li>
+      <li>أنت مسؤول عن صحة البيانات التي تقدمها؛ فالبيانات غير الصحيحة قد تؤخر معالجة طلبك.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var RELAY_URL="https://script.google.com/macros/s/AKfycbxhum0vQMed_0SJM5vZIu-RtGM6Oo2lfOEAGCSReryRu9De6NRQ52ugwB3XeFwHFTI_/exec";
+  var sel=document.getElementById("client-service");
+  document.querySelectorAll("[data-service]").forEach(function(el){
+    el.addEventListener("click",function(){ if(sel){ sel.value=el.getAttribute("data-service"); } });
+  });
+  document.querySelectorAll("[data-modal]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.preventDefault();
+      var m=document.getElementById(el.getAttribute("data-modal"));
+      if(m) m.classList.add("open");
+    });
+  });
+  document.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click",function(){ el.closest(".modal").classList.remove("open"); });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape") document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});
+  });
+  var f=document.getElementById("client-form");
+  if(!f) return;
+  var st=document.getElementById("form-status");
+  f.addEventListener("submit",async function(ev){
+    ev.preventDefault();
+    st.classList.remove("error");
+    var el=f.elements;
+    var name=el["name"].value.trim(), phone=el["phone"].value.replace(/[\s\-()]/g,""), desc=el["description"].value.trim();
+    if(name.length<2){ st.classList.add("error"); st.textContent="من فضلك اكتب الاسم الكامل."; el["name"].focus(); return; }
+    if(!/^\+?\d{9,15}$/.test(phone)){ st.classList.add("error"); st.textContent="من فضلك اكتب رقم هاتف صحيح (9 أرقام على الأقل)."; el["phone"].focus(); return; }
+    if(desc.length<10){ st.classList.add("error"); st.textContent="من فضلك اكتب وصفًا مختصرًا لحالتك (10 أحرف على الأقل)."; el["description"].focus(); return; }
+    st.textContent="جارٍ إرسال طلبك...";
+    var ref="FE-"+Date.now().toString(36).toUpperCase().slice(-6);
+    var fd=new FormData(f);
+    fd.set("description",desc+"\n\nرقم مرجعي من الموقع: "+ref);
+    try{
+      await fetch(RELAY_URL,{method:"POST",body:fd,mode:"no-cors"});
+      st.innerHTML='<span class="f-done">تم تسجيل طلبك. رقمك المرجعي: <b>'+ref+'</b>. لوصول أسرع، افتح ماسنجر وأرسل لنا نفس التفاصيل مع الرقم المرجعي. <a href="https://m.me/61597157272596?ref='+ref+'" target="_blank" rel="noopener">افتح ماسنجر</a></span>';
+      f.reset();
+    }catch(err){
+      st.classList.add("error");
+      st.textContent="تعذّر إرسال الطلب، تحقق من اتصالك بالإنترنت وجرّب مرة أخرى أو راسل الصفحة.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
