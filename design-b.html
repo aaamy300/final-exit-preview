@@ -104,11 +104,11 @@ h1,h2,h3{font-family:"Baloo Bhaijaan 2",Rubik,sans-serif;font-weight:700;line-he
   display:flex;flex-direction:column;gap:10px}
 .price-card h3{font-size:1.05rem}
 .price-card p{margin:0;color:var(--muted);font-size:13px;font-weight:300}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 .amt{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.5rem;color:var(--terra);line-height:1;white-space:nowrap}
 .amt small{font-family:Rubik,sans-serif;font-size:11px;color:var(--muted);font-weight:400}
 .mini{background:var(--cream-2);color:var(--terra-dark);border-radius:999px;padding:8px 14px;font-size:12.5px;
-  text-decoration:none;font-weight:500;white-space:nowrap}
+  text-decoration:none;font-weight:500;white-space:normal;text-align:center;line-height:1.35}
 .mini:hover{background:var(--terra);color:#fff}
 
 /* paths */
@@ -264,25 +264,25 @@ a.path{text-decoration:none;color:inherit}
         <span class="ico a"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg></span>
         <h3>تقديم طلب خروج نهائي جديد</h3>
         <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب.</p>
-        <a class="go" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+        <a class="go" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener">اطلب: تقديم طلب خروج نهائي جديد ←</a>
       </article>
       <article class="card">
         <span class="ico b"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-2V6h2v7zm0 5h-2v-2h2v2z"/></svg></span>
         <h3>متابعة طلبات الخروج النهائي المتأخرة</h3>
         <p>فحص الطلب المرفوع والتأكد من اكتمال الأوراق والمتابعة حتى الموافقة.</p>
-        <a class="go" href="https://m.me/61597157272596?ref=delayed-request" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+        <a class="go" href="https://m.me/61597157272596?ref=delayed-request" target="_blank" rel="noopener">اطلب: متابعة طلبات الخروج النهائي المتأخرة ←</a>
       </article>
       <article class="card">
         <span class="ico c"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm1 11.4 4 2.3-1 1.7-5-2.9V6h2v6.4z"/></svg></span>
         <h3>المساعدة في متابعة الرقم الصادر</h3>
         <p>متابعة الرقم الصادر وحالة الطلب.</p>
-        <a class="go" href="https://m.me/61597157272596?ref=issued-number" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+        <a class="go" href="https://m.me/61597157272596?ref=issued-number" target="_blank" rel="noopener">اطلب: المساعدة في متابعة الرقم الصادر ←</a>
       </article>
       <article class="card">
         <span class="ico d"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></svg></span>
         <h3>تسليم الأوراق للوافدين</h3>
         <p>تسليم أوراق الطلب إلى إدارة الوافدين التابع لها الشخص.</p>
-        <a class="go" href="https://m.me/61597157272596?ref=wafideen-delivery" target="_blank" rel="noopener">اطلب الخدمة ←</a>
+        <a class="go" href="https://m.me/61597157272596?ref=wafideen-delivery" target="_blank" rel="noopener">اطلب: تسليم الأوراق للوافدين ←</a>
       </article>
     </div>
   </div>
@@ -299,27 +299,27 @@ a.path{text-decoration:none;color:inherit}
       <article class="price-card">
         <h3>تقديم طلب خروج نهائي جديد بدون متابعة</h3>
         <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب.</p>
-        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener">اطلب الخدمة</a></div>
+        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener">اطلب: تقديم طلب خروج نهائي جديد بدون متابعة</a></div>
       </article>
       <article class="price-card">
         <h3>تقديم طلب خروج نهائي جديد مع المتابعة</h3>
         <p>تجهيز نموذج مصدق مع خطاب موجه لمكتب العمل والأوراق اللازمة شامل رفع الطلب والمتابعة حتى استلام الرقم الصادر.</p>
-        <div class="price-row"><span class="amt">270 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request-followup" target="_blank" rel="noopener">اطلب الخدمة</a></div>
+        <div class="price-row"><span class="amt">270 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=new-request-followup" target="_blank" rel="noopener">اطلب: تقديم طلب خروج نهائي جديد مع المتابعة</a></div>
       </article>
       <article class="price-card">
         <h3>فحص طلب مرفوع ومتابعته حتى الموافقة</h3>
         <p>التأكد من اكتمال الأوراق والمتابعة حتى الموافقة على الطلب.</p>
-        <div class="price-row"><span class="amt">100 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=delayed-request" target="_blank" rel="noopener">اطلب الخدمة</a></div>
+        <div class="price-row"><span class="amt">100 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=delayed-request" target="_blank" rel="noopener">اطلب: فحص طلب مرفوع ومتابعته حتى الموافقة</a></div>
       </article>
       <article class="price-card">
         <h3>متابعة الرقم الصادر</h3>
         <p>متابعة الرقم الصادر وحالة الطلب.</p>
-        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=issued-number" target="_blank" rel="noopener">اطلب الخدمة</a></div>
+        <div class="price-row"><span class="amt">150 <small>ريال</small></span><a class="mini" href="https://m.me/61597157272596?ref=issued-number" target="_blank" rel="noopener">اطلب: متابعة الرقم الصادر</a></div>
       </article>
       <article class="price-card">
         <h3>تسليم الأوراق للوافدين</h3>
         <p>حسب إدارة الوافدين التابع لها الشخص.</p>
-        <div class="price-row"><span class="amt">تبدأ من 100 <small>ريال</small><small class="hint">السعر حسب منطقتك</small></span><a class="mini" href="https://m.me/61597157272596?ref=wafideen-delivery" target="_blank" rel="noopener">اطلب الخدمة</a></div>
+        <div class="price-row"><span class="amt">تبدأ من 100 <small>ريال</small><small class="hint">السعر حسب منطقتك</small></span><a class="mini" href="https://m.me/61597157272596?ref=wafideen-delivery" target="_blank" rel="noopener">اطلب: تسليم الأوراق للوافدين</a></div>
       </article>
     </div>
   </div>
@@ -330,7 +330,7 @@ a.path{text-decoration:none;color:inherit}
     <div class="sec-head">
       <span class="kick">ابدأ من حالتك</span>
       <h2>اختر مسار طلبك</h2>
-      <p>اختر الأقرب لحالتك، وسنعرف نوع الخدمة من رسالتك.</p>
+      <p>اختر الأقرب لحالتك، واذكر نوع الخدمة التي تحتاجها في رسالتك.</p>
     </div>
     <div class="grid two">
       <a class="path" href="https://m.me/61597157272596?ref=new-request" target="_blank" rel="noopener"><span class="n">١</span><span><h3>لم أقدم طلبًا بعد</h3><p>أريد بدء طلب خروج نهائي جديد ومراجعة حالتي أولًا.</p></span></a>
@@ -394,7 +394,7 @@ a.path{text-decoration:none;color:inherit}
     <div class="sec-head">
       <span class="kick">تواصل معنا</span>
       <h2>اطلب عبر ماسنجر</h2>
-      <p>اذكر جنسيتك ومدينة إقامتك ووصفًا مختصرًا لحالتك، وسنؤكد معك الخدمة والتكلفة قبل أي دفع.</p>
+      <p>اكتب في رسالتك نوع الخدمة التي تحتاجها ومدينتك وجنسيتك ووصفًا مختصرًا لحالتك، وسنؤكد معك التكلفة قبل أي دفع.</p>
     </div>
     <div class="cta-row" style="justify-content:center">
       <a class="btn btn-fill" href="https://m.me/61597157272596?ref=start" target="_blank" rel="noopener">راسلنا عبر رسائل الصفحة</a>
