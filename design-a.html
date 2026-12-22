@@ -450,12 +450,6 @@ a.path{text-decoration:none;color:inherit}
 
 <script>
 (function(){
-  var RELAY_URL="https://script.google.com/macros/s/AKfycbxhum0vQMed_0SJM5vZIu-RtGM6Oo2lfOEAGCSReryRu9De6NRQ52ugwB3XeFwHFTI_/exec";
-  var sel=document.getElementById("client-service");
-  function setService(v){ if(sel&&v){ sel.value=v; } }
-  document.querySelectorAll("[data-service]").forEach(function(el){
-    el.addEventListener("click",function(){ setService(el.getAttribute("data-service")); });
-  });
   document.querySelectorAll("[data-modal]").forEach(function(el){
     el.addEventListener("click",function(e){
       e.preventDefault();
@@ -468,29 +462,6 @@ a.path{text-decoration:none;color:inherit}
   });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape") document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open");});
-  });
-  var f=document.getElementById("client-form");
-  if(!f) return;
-  var st=document.getElementById("form-status");
-  f.addEventListener("submit",async function(ev){
-    ev.preventDefault();
-    st.classList.remove("error");
-    var name=f.elements["name"].value.trim(), phone=f.elements["phone"].value.replace(/[\s\-()]/g,""), desc=f.elements["description"].value.trim();
-    if(name.length<2){ st.classList.add("error"); st.textContent="من فضلك اكتب الاسم الكامل."; f.elements["name"].focus(); return; }
-    if(!/^\+?\d{9,15}$/.test(phone)){ st.classList.add("error"); st.textContent="من فضلك اكتب رقم هاتف صحيح (9 أرقام على الأقل)."; f.elements["phone"].focus(); return; }
-    if(desc.length<10){ st.classList.add("error"); st.textContent="من فضلك اكتب وصفًا مختصرًا لحالتك (10 أحرف على الأقل)."; f.elements["description"].focus(); return; }
-    st.textContent="جارٍ إرسال طلبك...";
-    var ref="FE-"+Date.now().toString(36).toUpperCase().slice(-6);
-    var fd=new FormData(f);
-    fd.set("description",desc+"\n\nرقم مرجعي من الموقع: "+ref);
-    try{
-      await fetch(RELAY_URL,{method:"POST",body:fd,mode:"no-cors"});
-      st.innerHTML='<span class="f-done">تم تسجيل طلبك. رقمك المرجعي: <b>'+ref+'</b>. لوصول أسرع، افتح ماسنجر وأرسل لنا نفس التفاصيل مع الرقم المرجعي. <a href="https://m.me/61597157272596?ref='+ref+'" target="_blank" rel="noopener">افتح ماسنجر</a></span>';
-      f.reset();
-    }catch(err){
-      st.classList.add("error");
-      st.textContent="تعذّر إرسال الطلب، تحقق من اتصالك بالإنترنت وجرّب مرة أخرى أو راسل الصفحة.";
-    }
   });
 })();
 </script>
