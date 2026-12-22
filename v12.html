@@ -717,7 +717,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .path-card{position:relative;overflow:hidden}
 .hero-media,.delayed-media,.request-side>img{box-shadow:0 22px 50px rgba(3,26,48,.28);outline:1px solid rgba(217,165,46,.45);outline-offset:-1px}
 .section-pill{box-shadow:0 10px 26px rgba(6,39,71,.18)}
-.path-icon{color:#D9A52E!important;border:1px solid rgba(217,165,46,.65)}</style>
+.path-icon{color:#D9A52E!important;border:1px solid rgba(217,165,46,.65)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price-card{background:#fff;border:1px solid #E2E8F0;border-top:3px solid rgba(217,165,46,.8);border-radius:18px;padding:22px;box-shadow:0 10px 28px rgba(6,39,71,.08)}.price-card h3{color:var(--navy);margin:0 0 10px}.price{font-family:Cairo,sans-serif;font-size:2rem;font-weight:800;color:var(--navy);line-height:1.2}.price small{font-size:1rem;color:var(--muted)}.price-card p{color:var(--muted);line-height:1.7}.price-note{max-width:900px;margin:18px auto 0;text-align:center;color:var(--muted);line-height:1.8}@media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.pricing-grid{grid-template-columns:1fr}}</style>
 <!-- v12 fkretk-inspired preview: no WhatsApp, no document uploads in first form, qualified promises -->
 </head>
 <body id="top">
@@ -740,6 +741,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     <nav class="nav" id="main-nav" aria-label="التنقل الرئيسي">
       <a href="#top">الرئيسية</a>
       <a href="#services">خدماتنا</a>
+      <a href="#pricing">الأسعار</a>
       <a href="#steps">خطوات الطلب</a>
       <a href="#faq">الأسئلة الشائعة</a>
       <a href="#request">تواصل معنا</a>
@@ -822,6 +824,13 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     </div>
   </div>
 </section>
+<section id="pricing"><div class="container"><div class="section-head reveal"><p class="eyebrow">أسعار واضحة</p><h2 class="section-pill">أسعار الخدمات</h2><p>اختر الخدمة المناسبة لحالتك، وسيتم تأكيد التفاصيل قبل الدفع والتنفيذ.</p></div><div class="pricing-grid">
+<article class="price-card reveal"><h3>رفع طلب خروج نهائي بدون متابعة</h3><div class="price">150 <small>ريال</small></div><p>شامل رسوم السفارة 130 ريالًا: 45 ريالًا للنموذج و85 ريالًا لرفع الطلب.</p></article>
+<article class="price-card reveal"><h3>رفع الطلب مع المتابعة</h3><div class="price">270 <small>ريال</small></div><p>شامل رسوم السفارة، مع متابعة الطلب حتى استلام الرقم الصادر.</p></article>
+<article class="price-card reveal"><h3>متابعة الرقم الصادر</h3><div class="price">150 <small>ريال</small></div><p>لمن يحتاج مساعدة في متابعة الرقم الصادر وحالة طلبه.</p></article>
+<article class="price-card reveal"><h3>فحص طلب مرفوع ومتابعته للموافقة</h3><div class="price">100 <small>ريال</small></div><p>إذا رفعت الطلب ولم تصدر رخصة عمل بغرض الخروج النهائي، نتحقق من اكتمال الأوراق ونتابع حتى الموافقة. إذا كانت الأوراق ناقصة واحتاج الأمر رفع طلب جديد، يكون بسعر الطلب الجديد.</p></article>
+<article class="price-card reveal"><h3>تسليم الأوراق للوافدين</h3><div class="price">100–200 <small>ريال</small></div><p>100 أو 150 أو 200 ريال حسب إدارة الوافدين التابع لها الشخص.</p></article>
+</div><p class="price-note">الأسعار بالريال السعودي. أي رسوم لجهات أخرى غير مذكورة في سعر الخدمة يتم توضيحها والاتفاق عليها قبل التنفيذ.</p></div></section>
 <section id="path"><div class="container"><div class="section-head reveal"><p class="eyebrow">ابدأ من حالتك</p><h2 class="section-pill">اختر مسار طلبك</h2><p>اختر الأقرب لحالتك، وسنعبئ نوع الخدمة في النموذج تلقائيًا.</p></div><div class="path-grid">
 <button class="path-card reveal" type="button" data-service="تقديم طلب خروج نهائي جديد"><span class="path-icon">1</span><strong>لم أقدم طلبًا بعد</strong><span>أريد بدء طلب خروج نهائي جديد ومراجعة حالتي أولًا.</span></button>
 <button class="path-card reveal" type="button" data-service="متابعة طلب خروج نهائي متأخر"><span class="path-icon">2</span><strong>قدمت والطلب متأخر</strong><span>قدمت من قبل ولم يصلني تحديث واضح حتى الآن.</span></button>
@@ -1004,7 +1013,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
         <button class="faq-q" type="button">كيف تتم متابعة الطلب؟<span class="faq-icon">+</span></button>
         <div class="faq-a"><p>نتابع حالة طلبك ونبلغك بالمستجدات التي تصلنا. لا نضمن موعدًا أو نتيجة، فالقرار والمواعيد لدى الجهات المختصة.</p></div>
       </div>
-      <div class="faq-item"><button class="faq-q" type="button">كم تكلفة الخدمة وكيف يتم الدفع؟ <span>+</span></button><div class="faq-a"><p>تختلف التكلفة بحسب نوع الخدمة وحالتك. بعد مراجعة طلبك سنوضح لك التكلفة وطريقة الدفع قبل بدء التنفيذ، ولن يُطلب منك دفع قبل الاتفاق على التفاصيل.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">كم تكلفة الخدمة وكيف يتم الدفع؟ <span>+</span></button><div class="faq-a"><p>أسعار الخدمات موضحة في قسم «أسعار الخدمات» بالريال السعودي. رفع طلب الخروج النهائي بدون متابعة 150 ريالًا شامل رسوم السفارة، ومع المتابعة حتى استلام الرقم الصادر 270 ريالًا شامل رسوم السفارة. يتم تأكيد الخدمة المناسبة والتكلفة وطريقة الدفع قبل بدء التنفيذ.</p></div></div>
 <div class="faq-item"><button class="faq-q" type="button">ماذا يحدث بعد إرسال النموذج؟ <span>+</span></button><div class="faq-a"><p>نراجع البيانات الأساسية ونتواصل معك لتأكيد حالتك والخدمة المناسبة والتكلفة. إذا احتاجت حالتك مستندات، سنوضح المطلوب وطريقة إرساله بعد هذا التواصل.</p></div></div>
 <div class="faq-item">
         <button class="faq-q" type="button">كم تستغرق الإجراءات؟<span class="faq-icon">+</span></button>
