@@ -690,6 +690,15 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .btn:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.reveal,.service-card,.path-card,.btn,.service-thumb img,.delayed-media img,.request-side>img,.hero-media img{transition:none!important;transform:none!important}.reveal{opacity:1!important}}
+
+/* حركة صورة واضحة لكن هادية عند الوصول إليها */
+@keyframes gentleImageZoom{0%{transform:scale(1)}45%{transform:scale(1.065)}100%{transform:scale(1.025)}}
+.motion-play img{animation:gentleImageZoom 1.8s ease-in-out both}
+.service-card.reveal{transition:opacity .7s ease,transform .7s ease,box-shadow .35s ease}
+.service-card.reveal.visible{transform:translateY(0)}
+.path-card.reveal{opacity:0;transform:translateY(16px)}
+.path-card.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.motion-play img{animation:none!important}}
 </style>
 <!-- v12 fkretk-inspired preview: no WhatsApp, no document uploads in first form, qualified promises -->
 </head>
@@ -796,10 +805,10 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   </div>
 </section>
 <section id="path"><div class="container"><div class="section-head reveal"><p class="eyebrow">ابدأ من حالتك</p><h2 class="section-pill">اختر مسار طلبك</h2><p>اختر الأقرب لحالتك، وسنعبئ نوع الخدمة في النموذج تلقائيًا.</p></div><div class="path-grid">
-<button class="path-card" type="button" data-service="تقديم طلب خروج نهائي جديد"><span class="path-icon">1</span><strong>لم أقدم طلبًا بعد</strong><span>أريد بدء طلب خروج نهائي جديد ومراجعة حالتي أولًا.</span></button>
-<button class="path-card" type="button" data-service="متابعة طلب خروج نهائي متأخر"><span class="path-icon">2</span><strong>قدمت والطلب متأخر</strong><span>قدمت من قبل ولم يصلني تحديث واضح حتى الآن.</span></button>
-<button class="path-card" type="button" data-service="المساعدة في متابعة الرقم الصادر"><span class="path-icon">3</span><strong>أنتظر الرقم الصادر</strong><span>أحتاج مساعدة في متابعة الرقم الصادر وحالة الطلب.</span></button>
-<button class="path-card" type="button" data-service="متابعة الإجراءات والاستفسارات"><span class="path-icon">4</span><strong>لست متأكدًا من حالتي</strong><span>أشرح حالتي باختصار ونحدد الخدمة المناسبة قبل أي دفع.</span></button>
+<button class="path-card reveal" type="button" data-service="تقديم طلب خروج نهائي جديد"><span class="path-icon">1</span><strong>لم أقدم طلبًا بعد</strong><span>أريد بدء طلب خروج نهائي جديد ومراجعة حالتي أولًا.</span></button>
+<button class="path-card reveal" type="button" data-service="متابعة طلب خروج نهائي متأخر"><span class="path-icon">2</span><strong>قدمت والطلب متأخر</strong><span>قدمت من قبل ولم يصلني تحديث واضح حتى الآن.</span></button>
+<button class="path-card reveal" type="button" data-service="المساعدة في متابعة الرقم الصادر"><span class="path-icon">3</span><strong>أنتظر الرقم الصادر</strong><span>أحتاج مساعدة في متابعة الرقم الصادر وحالة الطلب.</span></button>
+<button class="path-card reveal" type="button" data-service="متابعة الإجراءات والاستفسارات"><span class="path-icon">4</span><strong>لست متأكدًا من حالتي</strong><span>أشرح حالتي باختصار ونحدد الخدمة المناسبة قبل أي دفع.</span></button>
 </div></div></section><section class="why-dark" id="why">
   <div class="container">
     <div class="section-head reveal">
@@ -1218,5 +1227,15 @@ document.addEventListener("keydown", function (e) {
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script>document.querySelectorAll('.path-card').forEach(function(b){b.addEventListener('click',function(){var sel=document.getElementById('client-service');if(sel){sel.value=b.dataset.service;sel.dispatchEvent(new Event('change',{bubbles:true}));}document.getElementById('request').scrollIntoView({behavior:'smooth'});});});</script></body>
+<script>document.querySelectorAll('.path-card').forEach(function(b){b.addEventListener('click',function(){var sel=document.getElementById('client-service');if(sel){sel.value=b.dataset.service;sel.dispatchEvent(new Event('change',{bubbles:true}));}document.getElementById('request').scrollIntoView({behavior:'smooth'});});});</script>
+<script>
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets=document.querySelectorAll('.service-thumb,.delayed-media,.request-side,.hero-media');
+  if(!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('motion-play')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('motion-play');io.unobserve(e.target);}})},{threshold:.35});
+  targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
 </html>
